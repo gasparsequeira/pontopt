@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live — gasparsequeira.pt</title>
+  <meta name="robots" content="index,follow,noarchive,noai,noimageai">
+
+  <link rel="icon" href="favicon.ico" sizes="16x16">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+
+<style>
+  /* a página é mais larga que as de texto: leitor + chat lado a lado */
+  .page.page--live { max-width: 1280px; }
+
+  .live-row { display: flex; gap: 12px; align-items: stretch; margin-top: 18px; }
+  .live-player { flex: 1 1 auto; min-width: 0; position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .live-chat { flex: 0 0 340px; min-height: 320px; background: #18181b; }
+  .live-row iframe { border: 0; width: 100%; height: 100%; display: block; }
+  .live-player iframe { position: absolute; inset: 0; }
+  .live-row iframe[hidden] { display: none; }
+
+  /* antes de carregar: nada da Twitch é pedido até o visitante clicar */
+  .live-gate {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 18px;
+    color: #E6E7E1; text-align: center; font-family: var(--text); font-size: var(--t-item);
+  }
+  .live-gate button {
+    font: inherit; font-family: var(--display); font-size: var(--t-sect);
+    padding: 8px 18px; border: 1px solid #E6E7E1; background: transparent;
+    color: #E6E7E1; cursor: pointer;
+  }
+  .live-gate button:hover, .live-gate button:focus-visible { background: var(--blue); border-color: var(--blue); }
+  .live-gate small { max-width: 46ch; opacity: .8; line-height: 1.5; }
+
+  .live-meta { margin-top: 10px; font-size: var(--t-item); }
+  .live-meta a { color: var(--blue-soft); }
+
+  @media (max-width: 860px) {
+    .live-row { flex-direction: column; }
+    .live-chat { flex-basis: auto; height: 440px; }
+  }
+</style>
+</head>
+<body style="--band:62px">
+
+<nav class="infront" aria-label="live" style="--cols:4">
+    <div class="infront-inner">
+      <div class="infront-nav">
+        <a class="inicio" href="index.html" title="início" aria-label="voltar ao início">
+          <svg width="17" height="14" viewBox="0 0 11 9" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="0" width="1" height="1"/>
+            <rect x="4" y="1" width="3" height="1"/>
+            <rect x="3" y="2" width="5" height="1"/>
+            <rect x="2" y="3" width="7" height="1"/>
+            <rect x="1" y="4" width="9" height="1"/>
+            <rect x="2" y="5" width="7" height="1"/>
+            <rect x="2" y="6" width="2" height="3"/>
+            <rect x="7" y="6" width="2" height="3"/>
+          </svg>
+        </a>
+        <ul class="infront-grid">
+          <li><a href="about.html">Sobre</a></li>
+          <li><a href="writings.html">Artigos</a></li>
+          <li><a href="lex.html">Lex</a></li>
+          <li><a href="live.html" aria-current="page">Live</a></li>
+        </ul>
+      </div>
+
+      <div class="infront-sign">
+        <span class="infront-mark" aria-hidden="true"></span>
+        <div class="infront-words">
+          <div class="infront-title">live</div>
+          <div class="infront-tag">twitch.tv/kingsequeira_</div>
+        </div>
+      </div>
+    </div>
+</nav>
+
+<main class="page page--live">
+
+  <h1 class="page-title">Live</h1>
+
+  <div class="live-row">
+    <div class="live-player">
+      <div class="live-gate" id="live-gate">
+        <button type="button" id="live-load">▶ ver na Twitch</button>
+        <small>O leitor e o chat são servidos pela Twitch (Amazon), que recebe o teu IP e pode usar cookies.
+          Nada é carregado antes de clicares. / Player and chat are served by Twitch, which receives your IP
+          and may set cookies. Nothing loads until you click.</small>
+      </div>
+      <iframe id="tw-player" title="Twitch: kingsequeira_" allowfullscreen allow="autoplay; fullscreen" hidden></iframe>
+    </div>
+    <div class="live-chat">
+      <iframe id="tw-chat" title="Twitch chat: kingsequeira_" hidden></iframe>
+    </div>
+  </div>
+
+  <p class="live-meta">
+    <a href="https://www.twitch.tv/kingsequeira_" target="_blank" rel="noopener">abrir na twitch ↗</a>
+  </p>
+
+</main>
+
+<script>
+(function () {
+  var channel = "kingsequeira_";
+  document.getElementById("live-load").addEventListener("click", function () {
+    // a Twitch só aceita o embed se ?parent= for o domínio desta página
+    var host = location.hostname || "localhost";
+    var player = document.getElementById("tw-player");
+    var chat = document.getElementById("tw-chat");
+    player.src = "https://player.twitch.tv/?" + new URLSearchParams({
+      channel: channel, parent: host, autoplay: "true", muted: "false"
+    });
+    chat.src = "https://www.twitch.tv/embed/" + channel + "/chat?darkpopout&parent=" + encodeURIComponent(host);
+    player.hidden = false;
+    chat.hidden = false;
+    document.getElementById("live-gate").remove();
+  });
+})();
+</script>
+
+<script data-goatcounter="https://gasparsequeira.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
